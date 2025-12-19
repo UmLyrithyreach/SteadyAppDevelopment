@@ -4,11 +4,13 @@ import '../model/task.dart';
 class TaskCard extends StatelessWidget {
   final Task task;
   final VoidCallback? onDelete;
+  final VoidCallback? onComplete;
 
   const TaskCard({
     super.key,
     required this.task,
     this.onDelete,
+    this.onComplete,
   });
 
   @override
@@ -60,11 +62,15 @@ class TaskCard extends StatelessWidget {
                   child: Text('Continue', style: TextStyle(color: Colors.blue)),
                 ),
                 ElevatedButton(
-                  onPressed: () {},
+                  onPressed: task.isCompleted ? null : onComplete,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blue,
+                    backgroundColor: task.isCompleted ? Colors.grey : Colors.blue,
+                    disabledBackgroundColor: Colors.grey,
                   ),
-                  child: Text('Complete', style: TextStyle(color: Colors.white)),
+                  child: Text(
+                    task.isCompleted ? 'Done' : 'Complete',
+                    style: TextStyle(color: Colors.white),
+                  ),
                 ),
               ],
             ),

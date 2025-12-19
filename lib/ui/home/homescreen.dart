@@ -1,9 +1,18 @@
 import 'package:flutter/material.dart';
 import '../../component/task_card.dart';
-import '../../data/habits.dart';
+import '../../model/task.dart';
 
-class Homescreen extends StatelessWidget {
-  const Homescreen({super.key});
+class HomescreenContent extends StatelessWidget {
+  final List<Task> tasks;
+  final Function(String) onCompleteTask;
+  final Function(String) onDeleteTask;
+
+  const HomescreenContent({
+    super.key,
+    required this.tasks,
+    required this.onCompleteTask,
+    required this.onDeleteTask,
+  });
 
   final int days = 7;
   bool pluralCheck() {
@@ -13,9 +22,7 @@ class Homescreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
+    return Scaffold(
         appBar: AppBar(
           toolbarHeight: 100,
           centerTitle: false,
@@ -69,41 +76,20 @@ class Homescreen extends StatelessWidget {
         body: Container(
           color: Color(0xFFF0F6FE),
           child: ListView.builder(
-            itemCount: habits.length,
+            itemCount: tasks.length,
             itemBuilder: (context, index) {
               return TaskCard(
-                task: habits[index],
+                task: tasks[index],
                 onDelete: () {
-                  // Handle delete
+                  onDeleteTask(tasks[index].id);
+                },
+                onComplete: () {
+                  onCompleteTask(tasks[index].id);
                 },
               );
             },
           ),
         ),
-        bottomNavigationBar: BottomNavigationBar(
-          currentIndex: 0,
-          unselectedItemColor: Colors.blue.shade200,
-          selectedItemColor: Colors.blue,
-          items: const <BottomNavigationBarItem>[
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home),
-              label: 'Home',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.add_circle_outline),
-              label: 'Add',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.calendar_today),
-              label: 'Tracker',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.visibility),
-              label: 'Inspire',
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
